@@ -76,7 +76,7 @@
 
 \section{Reflections on the Black-Box Model}
 
-\begin{frame}{How to Prove Convexity ?}
+\begin{frame}{How to Prove Convexity?}
 
   \begin{enumerate}
   \item Directly from the definition. \\
@@ -100,7 +100,7 @@
 
 \begin{frame}{Something Odd in Black-Box Methods for Convex Optimization}
 
-  How do black-box methods approach a convex optimization problem ?
+  How do black-box methods approach a convex optimization problem?
 
   \[
     \begin{array}{rl}
@@ -139,7 +139,7 @@
   \item <2-> Let characteristic function $\chi_Q(  x) = 0$ if $  x\in Q$; $+\infty$ otherwise.
 
   \item<3-> Unconstrained objective $f(  x) + \chi_Q(  x)$ is \red{no longer twice differentiable}
-  \item<3-> We can not apply Newton's method directly!
+  \item<3-> We cannot apply Newton's method directly!
   \end{itemize}
 
   \vfill
@@ -191,18 +191,17 @@
 
   \vfill
   
-  \textbf{Theorem:} Let $f\in SC(2)$ be a self-concordant function. Then for any point $\bar x\in \cl(\dom(f))$ and any sequence
-  \(
-    x_k\in\dom(f) \to \bar x
-  \)
-  we have that $f(x_k)\to +\infty$.
+  \textbf{Theorem:} Let $f\in \mc{SC}(M)$ be a self-concordant function. Then for any sequence $(x_k)\subseteq\dom(f)$ with limit $\bar x\in \cl(\dom(f))\setminus \dom(f)$ we have
+  \[
+    \lim_{k\to\infty} f(x_k) = +\infty.
+  \]
 
 \end{frame}
 
 
 \begin{frame}{From Constrained to Unconstrained Optimization}
 
-  Transform unconstrained into constrained problem
+  Transform constrained into unconstrained problem
   \[
     \begin{array}{rl}
       \min \set{f(x)}{x\in Q} = \min_{x} f(x) + \red{\chi_Q(x)},
@@ -274,25 +273,25 @@
 
 \begin{frame}{The Barrier Method for Approximating the Feasible Set}
 
-  \textbf{Theorem :} If $F_Q( x)$ is bounded from below \red{and $f$ continuous}.  Then, \blue{$f( x(\mu)) \to f( x^\star)$} for $\mu \downarrow 0$.
+  \textbf{Theorem :} If $F_Q$ is bounded from below \red{and $f$ is continuous}, then \blue{$f( x(\mu)) \to f( x^\star)$} for $\mu \downarrow 0$.
 
   \vfill
 
   \uncover<2->{
-  \textbf{Proof :} Let $m$ be the lower bound on the barrier function $F_Q$. Obviously, $ x(\mu)\in\interior(Q)$. We have
+  \textbf{Proof :} Let $m$ be the lower bound on the barrier function $F_Q$. Obviously, $ x(\mu)\in\interior(Q)$. For all $\bar x\in\interior(Q)$ we have
   \[
     \begin{aligned}
-      \uncover<3->{\lim_{\mu \downarrow 0}} f( x(\mu)) + \mu (F_Q( x(\mu))-m) \leq &~\uncover<3->{\lim_{\mu \downarrow 0}} f(\bar{{x}}) + \mu (F_Q(\bar{{x}})-m) \uncover<4->{= f(\bar{{x}})} \quad \uncover<2->{\forall \bar{{x}} \in \interior(Q)}.\\
-      \uncover<5->{\iff \lim_{\mu\downarrow 0} f( x(\mu)) + \mu (F_Q( x(\mu))-m) \leq &~\inf_{\bar{{x}}\in\interior(Q)} f(\bar{{x}})} \uncover<6->{ = f({x}^\star)}.\\
+      \uncover<3->{\limsup_{\mu \downarrow 0}} f( x(\mu)) + \mu (F_Q( x(\mu))-m) \leq &~\uncover<3->{\lim_{\mu \downarrow 0}} f(\bar{{x}}) + \mu (F_Q(\bar{{x}})-m) \uncover<4->{= f(\bar{{x}})}.\\
+      \uncover<5->{\implies \limsup_{\mu\downarrow 0} f( x(\mu)) + \mu (F_Q( x(\mu))-m) \leq &~\inf_{\bar{{x}}\in\interior(Q)} f(\bar{{x}})} \uncover<6->{ = f({x}^\star)}.\\
     \end{aligned}
   \]
   \uncover<7->{
     On the other hand
     \[
-      f({x}^\star) \leq \uncover<8->{\lim_{\mu\downarrow 0}} f( x(\mu)) \leq \uncover<8->{\lim_{\mu\downarrow 0}} f( x(\mu)) + \mu (F_Q( x(\mu))-m).
+      f({x}^\star) \leq \uncover<8->{\liminf_{\mu\downarrow 0}} f( x(\mu)) \leq \uncover<8->{\limsup_{\mu\downarrow 0}} f( x(\mu)) + \mu (F_Q( x(\mu))-m).
     \]
   }
-  \uncover<9->{Hence, $f( x^\star) \leq \lim_{\mu\downarrow 0} f( x(\mu)) \leq f( x^\star)$.}
+  \uncover<9->{Hence, $f( x^\star) \leq \liminf_{\mu\downarrow 0} f( x(\mu)) \leq \limsup_{\mu\downarrow 0} f( x(\mu)) \leq f( x^\star)$, so the limit exists and equals $f(x^\star)$.}
   }
 \end{frame}
 
@@ -302,7 +301,7 @@
   \begin{algorithm}[H]
     \SetKwInput{Initialization}{Initialisation}
     \Initialization{Determine a point close to central path, say $\hat x(\mu_0) \approx x(\mu_0)$.}
-    \For{$k\geq 1$}{
+    \For{$k\geq 0$}{
       Fix $\mu_{k+1} < \mu_k$. \\
       Starting from $\hat x(\mu_k)$, update to approximation $\hat x(\mu_{k+1})$ to $x(\mu_{k+1})$.
     }
@@ -329,7 +328,7 @@
   \begin{algorithm}[H]
     \SetKwInput{Initialization}{Initialisation}
     \Initialization{Determine a point close to central path, say $\hat x(\mu_0) \approx x(\mu_0)$.}
-    \For{$k\geq 1$}{
+    \For{$k\geq 0$}{
       Fix $\mu_{k+1} < \mu_k$. \\
       Starting from $\hat x(\mu_k)$, update to approximation $\hat x(\mu_{k+1})$ to $x(\mu_{k+1})$.
     }
@@ -340,7 +339,7 @@
   
   \textbf{Questions?}
   \begin{itemize}
-  \item How to choose $F_Q$? \hfill \blue{Self-concordant function}
+  \item How to choose $F_Q$? \hfill \blue{Self-concordant barrier}
   \item How fast can we decrease $\mu$? \hfill \blue{Linearly :  $\mu_{k+1} \defn \tfrac{\mu_k}{(1+\delta)}$ }
   \item How close must $\hat x(\mu_k)$ be to $x(\mu_k)$? \hfill \blue{Quadratic convergence zone}
   \item How to efficiently compute $\hat x(\mu_{k+1})$ from $\hat x(\mu_{k})$? \hfill \blue{Newton's method}
@@ -429,12 +428,12 @@
   \begin{itemize}
   \item Assume for the moment that we are on the central path at $x(\mu)$. \\
     \begin{tcolorbox}
-      For which $\mu_{-} \defn \frac{\mu}{1+\delta}$ is the point $x(\mu)$ in the quadratic convergence zone of $\min_x f(x, \red{\mu_{-}})$?
+      For which $\mu_{-} \defn \frac{\mu}{1+\delta}$ is the point $x(\mu)$ in the quadratic convergence zone of $\min_x f(x; \red{\mu_{-}})$?
     \end{tcolorbox}
 
   \item<2-> Point $x(\mu)$ is in the quadratic convergence zone of $\min_x f(x; \red{\mu_{-}})$ if
     \begin{align*}
-      \lambda(x(\mu); \mu_{-})^2 = & ~\langle f''(x(\mu); \mu_{-})^{-1} f'(x(\mu); \mu_{-}), f'(x(\mu); \mu_{-}) \rangle \leq \bar \lambda^2\\
+      \lambda(x(\mu); \mu_{-})^2 = & ~\langle f''(x(\mu); \mu_{-})^{-1} f'(x(\mu); \mu_{-}), f'(x(\mu); \mu_{-}) \rangle\\
       = & ~\delta^2 \langle F_Q''(x(\mu))^{-1} F'_Q(x(\mu)), F_Q'(x(\mu)) \rangle \leq \bar \lambda^2
     \end{align*}
     as $\frac{c}{\mu} + F'_Q(x(\mu))=0$ by the optimality of $x(\mu)$ and $f'(x(\mu); \mu_{-}) = -\delta F'_Q(x(\mu))$.
@@ -518,7 +517,7 @@
   \textbf{Example:}
   \[
     \begin{array}{rl}
-      \min_{x\in \Re^n} & \norm{x}+ \lambda_{\max}(\textstyle\sum_{i=1}^n x_i A_i)
+      \min_{x\in \Re^n} & \norm{x}_2+ \lambda_{\max}(\textstyle\sum_{i=1}^n x_i A_i)
     \end{array}
   \]
 
@@ -534,7 +533,7 @@
       \end{array}
     \]
   \item<3-> Please recall that equality constraints are of no concern to the Newton method.
-  \item<4-> This calculus also leads us to use the $\nu=n+2$-self-concordant barrier function $F_Q(x, s, t) = -\log(s_1^2-\norm{x}^2)-\log(\det(U))$.
+  \item<4-> This calculus also leads us to use the $\nu=n+2$-self-concordant barrier function $F_Q(x, s, U) = -\log(s_1^2-\norm{x}_2^2)-\log(\det(U))$.
   \item<5-> Not really the best possible choice\dots
   \end{itemize}
   
@@ -545,13 +544,13 @@
 
   \textbf{Definition:} We define the universal barrier of a set $Q$ as the function
   \[
-    F^\star_Q(x) \defn \log({\rm{vol}}(Q^\circ(x)))
+    F_Q(x) \defn \log({\rm{vol}}(Q^\circ(x)))
   \]
   where $Q^\circ(x)=\set{y\in\Re^n}{\iprod{y}{z-x}\leq 1 ~~\forall z\in Q}$.
 
   \vfill
 
-  \textbf{Theorem:} For all $n\geq 1$, $F^\star_Q$ is an $n$-self-concordant barrier function for $Q$.
+  \textbf{Theorem:} For all $n\geq 1$, $F_Q$ is an $n$-self-concordant barrier function for $Q$.
 
   \vfill
 
@@ -563,7 +562,7 @@
 
 \begin{frame}{A Half-Space Containing the Domain}
 
-  \textbf{Theorem :} Let $F\in \mc{SCB}(\nu; Q)$. For every $x$ and $y$ in $Q$ we have $\iprod{F'(x)}{y-x}< \nu$.
+  \textbf{Theorem :} Let $F\in \mc{SCB}(\nu; Q)$. For every $x, y\in \interior(Q)$ we have $\iprod{F'(x)}{y-x}< \nu$. By continuity, $\iprod{F'(x)}{y-x}\leq \nu$ for all $x\in\interior(Q)$ and $y\in Q$.
 
   \vfill   
 
@@ -601,7 +600,7 @@
   \[
     \frac{1}{\nu} \leq \frac{\phi'(t)}{\phi(t)^2} = \left(-\frac{1}{\phi(t)}\right)' \implies \frac{t}{\nu} \leq \frac{1}{\phi(0)}-\frac{1}{\phi(t)}<\frac{1}{\phi(0)}.
   \]
-  Thus, $\phi(0) = \iprod{F'(x)}{y-x} < \frac{\nu}{t}$ for $t\in [0, 1]$.
+  Taking $t=1$ gives $\phi(0) = \iprod{F'(x)}{y-x} < \nu$.
 
 \end{frame}
 
@@ -843,7 +842,7 @@
   \[
     \norm{c}_{x,\star}= \mu \norm{ f'(x; \mu)-F'_Q(x)}_{x, \star} \leq \mu(\lambda +\norm{F_Q'(x)}_{x,\star}) \leq \mu(\beta + \sqrt{\nu}).
   \]
-  Since, $\iprod{c}{x}/\mu + F_Q(x) \in \mc{SC}(2)$, we have $\lambda_{-} \leq \frac{\hat \lambda^2}{(1-\hat \lambda)^2} \leq \left(\frac{\lambda+\delta(\beta + \sqrt{\nu})}{1-\lambda -\delta(\beta+\sqrt{\nu}) }\right)^2$ as $\hat \lambda \leq \sqrt{\beta}/(\sqrt\beta+1)<1$. One can show that $\lambda_-$ is smaller than $\beta$ for our particular choice of $\delta$.
+  Since $\iprod{c}{x}/\mu_{-} + F_Q(x) \in \mc{SC}(2)$, we have $\lambda_{-} \leq \frac{\hat \lambda^2}{(1-\hat \lambda)^2} \leq \left(\frac{\lambda+\delta(\beta + \sqrt{\nu})}{1-\lambda -\delta(\beta+\sqrt{\nu}) }\right)^2$ as $\hat \lambda \leq \sqrt{\beta}/(\sqrt\beta+1)<1$. One can show that $\lambda_-$ is smaller than $\beta$ for our particular choice of $\delta$.
 
   
 \end{frame}
@@ -856,7 +855,7 @@
       Find a barrier $F_Q\in \mc{SCB}(\nu; Q)$.\\
       Set $\beta\defn \tfrac{1}{10}$ and $\delta \defn \tfrac{1.4}{(1+10\sqrt{\nu})}$.\\
       \red{Determine a centered point $x_0$ such that $\norm{c/\mu_0+F'(x_0)}_{x_0, \star}\leq \beta$}\\
-      \For{$k\geq 1$}{
+      \For{$k\geq 0$}{
       $\mu_{k+1} \defn \tfrac{\mu_k}{(1+\delta)}$. \\
       Perform Newton step :
       \[
@@ -895,7 +894,7 @@
   Transformation $x = (p_1, p_2, 1-p_1-p_2)$. \emph{Equivalent} problem
   \[
     \begin{array}{rl}
-      \min_{x\in \Re^3} & -2p_1-1p_2+3\\[0.5em]
+      \min_{p\in \Re^2} & -2p_1-p_2+3\\[0.5em]
       \st & p_1\geq 0, ~p_2\geq 0, ~1-p_1-p_2\geq 0.
     \end{array}
   \]  
@@ -945,7 +944,7 @@
   \begin{algorithm}[H]
     \SetKwInput{Initialization}{Initialisation}
     \Initialization{Determine a point close to central path, say $\hat x(\mu_0) \approx x(\mu_0)$.}
-    \For{$k\geq 1$}{
+    \For{$k\geq 0$}{
       Fix $\mu_{k+1} < \mu_k$. \\
       Starting from $\hat x(\mu_k)$, update to approximation $\hat x(\mu_{k+1})$ to $x(\mu_{k+1})$.
     }
@@ -956,7 +955,7 @@
   
   \textbf{Questions?}
   \begin{itemize}
-  \item How to choose $F_Q$? \hfill \blue{Self-concordant function}
+  \item How to choose $F_Q$? \hfill \blue{Self-concordant barrier}
   \item How fast can we decrease $\mu$? \hfill \blue{Linearly :  $\mu_{k+1} \defn \tfrac{\mu_k}{(1+\delta)}$ }
   \item How close must $\hat x(\mu_k)$ be to $x(\mu_k)$? \hfill \blue{Quadratic convergence zone}
   \item How to efficiently compute $\hat x(\mu_{k+1})$ from $\hat x(\mu_{k})$? \hfill \blue{Newton's method}
@@ -986,7 +985,7 @@
   \item Allows a much less restrictive centralization condition. (Larger quadratic convergence zone for ``symmetric'' barriers)
   \item Manages to decrease $\mu_k$ much faster using a predictor-corrector approach
   \item Has a particular strategy for finding a centralized starting point
-  \item Works only for linear, second-order and semidefinite optimization
+  \item Mainly for linear, second-order and semidefinite optimization (extensions to e.g.\ the exponential cone exist)
   \end{itemize}
   
 \end{frame}
