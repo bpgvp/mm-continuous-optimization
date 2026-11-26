@@ -42,9 +42,9 @@
   
 \end{frame}
 
-\section{The Contradiction of Subgradient Methods}
+\section{The Contradiction of Gradient Methods}
 
-\begin{frame}{What is a Gradient ?}
+\begin{frame}{What Is a Gradient?}
 
   Let $f : \Re^n\to\nRe$ be continuous, and $s\in\Re^n$.
 
@@ -52,11 +52,11 @@
 
   \begin{itemize}
     \setlength\itemsep{1.5em}
-  \item The function $f(x)$ is \emph{differentiable} at $x \in \dom(f)$ in direction $s$ if the following limit exists:
+  \item The function $f$ is \emph{directionally differentiable} at $x \in \dom(f)$ in direction $s$ if the following limit exists:
     \[
-      \nabla f(x) [s] \defn \lim_{t\downarrow 0} \frac{f(x+t s)-f(x)}{t}
+      \nabla f(x) [s] \defn \lim_{t\downarrow 0} \frac{f(x+t s)-f(x)}{t}.
     \]
-    and if $s\to \nabla f(x) [s]$ is linear (\emph{G\^ateaux differentiable}).
+    It is \emph{(G\^ateaux) differentiable} at $x$ if this holds for all $s$ and $s\mapsto \nabla f(x) [s]$ is linear.
   \item The \emph{gradient} of $f$ at $x$ is the vector $f'(x)$ satisfying $\iprod{f'(x)}{s} = \nabla f(x) [s]$ for a
     \emph{particular scalar product} $\iprod{\cdot}{\cdot} : \Re^n\times\Re^n\to\Re$.
   \item The gradient depends \emph{arbitrarily} on the particular scalar product considered. No particular product is initially more justified than any other.
@@ -89,7 +89,7 @@
 \end{frame}
 
 
-\begin{frame} {Is the Canonical Basis Always the Best ?}
+\begin{frame} {Is the Canonical Basis Always the Best?}
 
   Suppose that the feasible set $Q$ of your optimization problem is a diamond.
 
@@ -108,14 +108,14 @@
 
       \node (o) at (0, 0) {};
 
-      \draw<1>[red, ->] (o.center) -- (0, 1.5) node[above] {$e_1$};
-      \draw<1>[red, ->] (o.center) -- (1.5, 0) node[right] {$e_2$};
+      \draw<1>[red, ->] (o.center) -- (1.5, 0) node[right] {$e_1$};
+      \draw<1>[red, ->] (o.center) -- (0, 1.5) node[above] {$e_2$};
 
       \draw<1>[blue, ->] (o.center) -- ($0.416*(c1.center)$) node[above] {$b_1$};
       \draw<1>[blue, ->] (o.center) -- ($0.416*(c2.center)$) node[above] {$b_2$};
 
-      \draw<2->[green, ->] (o.center) -- (0, 1.5) node[above] {$c_1$};
-      \draw<2->[green, ->] (o.center) -- (1.455, -0.364) node[above] {$c_2$};
+      \draw<2->[green, ->] (o.center) -- (1.455, -0.364) node[above] {$c_1$};
+      \draw<2->[green, ->] (o.center) -- (0, 1.5) node[above] {$c_2$};
 
     \end{tikzpicture}
 
@@ -123,12 +123,12 @@
 
   \vfill
   
-  Naturally, the \blue{blue} basis is the more \blue{natural} than the \red{canonical} one.
+  Naturally, the \blue{blue} basis is more \blue{natural} than the \red{canonical} one.
   \uncover<2->{However, the green one is the most natural. The set $Q$ becomes a box.}
   
 \end{frame}
 
-\begin{frame}{Is Euclidean Distance Always Natural ?}
+\begin{frame}{Is Euclidean Distance Always Natural?}
 
   \textbf{Example:} optimizing over probability vectors
   \[
@@ -245,7 +245,7 @@
   \[
     x_{k+1} = \arg\min_{x\in E} \, \underbrace{f(x_k) + \nabla f(x_k)[x-x_k]}_{\red{linear~approx.}} + \underbrace{\frac{1}{h_k} D(x, x_k)}_{\blue{proximal~term}}
   \]
-  with first-order necessary and sufficent optimality conditions
+  with first-order necessary and sufficient optimality conditions
   \begin{align*}
     & \nabla f(x_{k}) + \frac{1}{h_k} (\nabla V(x_{k+1}) - \nabla V(x_k)) = 0 \\
     \iff & \nabla V(x_{k+1}) = \nabla V(x_k) - h_k \nabla f(x_k).
@@ -318,10 +318,10 @@
   \[
     h_k (f(x_k)-f(x^\star))\leq \phi(s_k) - \phi(s_{k+1}) + \frac{\mc L h_k^2}{2} \norm{\nabla f(x_k)}^2_\star.
   \]
-  Let $f(\tilde x_N) = \min_{k\in [1, \dots, N]}~f(x_k)$.
-  Summing up over $k\in[0, N]$ and assuming $\norm{\nabla f}_\star \leq L$:
+  Let $\hat x\in\arg\min_{x\in\{x_0,\dots,x_{N-1}\}} f(x)$.
+  Summing up over $k\in[0, \dots, N-1]$ and assuming $\norm{\nabla f}_\star \leq L$:
   \[
-    f(\tilde x_N) - f(x^\star) \leq \frac{\phi(s_0) + \sum_{k=0}^N h^2_k \mc L L^2/2 }{\sum_{k=0}^N h_k}.
+    f(\hat x) - f(x^\star) \leq \frac{\phi(s_0) + \sum_{k=0}^{N-1} h^2_k \mc L L^2/2 }{\sum_{k=0}^{N-1} h_k}.
   \]
 
 \end{frame}
@@ -333,7 +333,7 @@
   \begin{center}
     \begin{tcolorbox}
       \[
-        f(\tilde x_N) - f(x^\star) \leq \frac{\phi(s_0) + \sum_{k=0}^N h^2_k \mc L L^2/2 }{\sum_{k=0}^N h_k}
+        f(\hat x) - f(x^\star) \leq \frac{\phi(s_0) + \sum_{k=0}^{N-1} h^2_k \mc L L^2/2 }{\sum_{k=0}^{N-1} h_k}
       \]
     \end{tcolorbox}
   \end{center}
@@ -341,7 +341,7 @@
   %As $V^\star(s_{N+1}) \geq s_{N+1}(x^\star) - V(x^\star)$, if $V^\star(s_0)=0$ we can bound $\phi(s_0)-\phi(s_{N+1})$ by $V(x^\star)$.
 
   \vfill
-  \textbf{Convergence} is ensured if $\sum_{k=0}^N h_k \to \infty$ and $\sum_{k=0}^N h_k^2 < c$ as $N\to \infty$. In practice, these methods can be much faster than standard subgradient methods.
+  \textbf{Convergence} is ensured if $\sum_{k=0}^{N-1} h_k \to \infty$ and $\sum_{k=0}^{N-1} h_k^2 < c$ as $N\to \infty$. In practice, these methods can be much faster than standard subgradient methods.
 
 \end{frame}
 
@@ -402,7 +402,7 @@
 
   Projected accelerated gradient descent:
   \begin{align*}
-    x_{k+1} & = \pi_Q(y_k - \tfrac{2 f'(y_k)}{(\mu+L)} )\\[0.5em]
+    x_{k+1} & = \pi_Q(y_k - \tfrac{f'(y_k)}{L} )\\[0.5em]
     y_{k+1} & = x_{k+1} + \frac{\sqrt{L}-\sqrt{\mu}}{\sqrt{L}+\sqrt{\mu}} (x_{k+1}-x_k)
   \end{align*}
 
@@ -433,10 +433,10 @@
     \[
       D(x, y) = \sum_{i=1}^n( x_i \log(x_i/y_i) - x_i + y_i)
     \]
-    precisely the KL divergence. (See exercise 3.12 in Boyd and Vandenberghe)
+    precisely the KL divergence. (See exercise 3.13 in Boyd and Vandenberghe)
   \item Its conjugate satisfies 
     \[
-      V^\star(s) = \log(\sum_{i=1}^n \exp(s_i)) \quad {\rm{and}} \quad V^{\star'}_i(s) = \frac{\exp(s_i)}{\sum_{i=1}^n \exp(s_i)}.
+      V^\star(s) = \log(\sum_{i=1}^n \exp(s_i)) \quad {\rm{and}} \quad V^{\star'}_i(s) = \frac{\exp(s_i)}{\sum_{j=1}^n \exp(s_j)}.
     \]
   \end{itemize}
 
@@ -447,7 +447,7 @@
   Entropic descent method:
   \begin{align*}
       s_{k+1} & = s_k - h_k f'(x_k)  \\[0.5em]
-      x_{k+1, i} & = \frac{\exp(s_{k+1,i})}{\sum_{i=1}^n \exp(s_{k+1, i})}
+      x_{k+1, i} & = \frac{\exp(s_{k+1,i})}{\sum_{j=1}^n \exp(s_{k+1, j})}
   \end{align*}
 \end{frame}
 
@@ -459,9 +459,9 @@
   
 \end{frame}
 
-\section{Quasi Newton Methods}
+\section{Quasi-Newton Methods}
 
-\begin{frame}{Using the Best Quadratic Approximation : Newton Method}
+\begin{frame}{Using the Best Quadratic Approximation : Newton's Method}
 
   Recall the reformulation of the gradient method
   \[
@@ -500,7 +500,7 @@
 
   \vfill
 
-  What about the \emph{convergence} ?
+  What about the \emph{convergence}?
   
 \end{frame}
 
@@ -511,10 +511,10 @@
     \begin{itemize}
       \setlength\itemsep{1em}
     \item $f$ is twice differentiable
-    \item $f''(x^\star) \succeq_{S^n_+} \ell \cdot \mb I_n \succ 0$
+    \item $f''(x^\star) \succeq \ell \cdot \mb I_n \succ 0$
     \item The Hessian $f''$ is Lipschitz continuous w.r.t.\ $\norm{\cdot}_2$, i.e.,
       \[
-        \norm{f''(x) -f''(y)}_2\leq M \norm{x-y}_2
+        \norm{f''(x) -f''(y)}\leq M \norm{x-y}_2
       \]
       where $\norm{A} = \sup_{\norm{x}_2\leq 1} \norm{A x}_2 = \max_i \abs{\lambda_i(A)}$.
     \end{itemize}    
@@ -562,7 +562,7 @@
     x_{k+1 } = & \arg \min_{x} f(x_k) + \iprod{f'(x_k)}{x-x_k} + \frac{1}{2} \iprod{H_k(x - x_k)}{x - x_k} \\
      = & x_k - H_k^{-1}  f'(x_k)
   \end{align*}
-  in we think of $H_k$ as an approximation of the Hessian $f''(x_k)$.
+  in which we think of $H_k$ as an approximation of the Hessian $f''(x_k)$.
 
   \vfill
 
@@ -576,9 +576,9 @@
 
 \begin{frame}{Descent Direction}
 
-  \textbf{Observation:} If $H_{k}\in \S^n_{++}$ then Newton direction $d_{k} = -H_k^{-1}f'(x_k)$ is a descent direction, i.e.,
+  \textbf{Observation:} If $H_{k}\in \S^n_{++}$ and $f'(x_k)\neq 0$, then the quasi-Newton direction $d'_{k} = -H_k^{-1}f'(x_k)$ is a descent direction, i.e.,
   \[
-    \iprod{f'(x_k)}{d_k} = -\langle f'(x_k), H_k^{-1}f'(x_k)\rangle < 0.
+    \iprod{f'(x_k)}{d'_k} = -\langle f'(x_k), H_k^{-1}f'(x_k)\rangle < 0.
   \]
 
 
@@ -588,16 +588,16 @@
 
   \begin{algorithm}[H]
     \SetKwInput{Initialization}{Initialisation}
-    \Initialization{$x_0\in \Re^n$, $H_0\in S^n_+$}
+    \Initialization{$x_0\in \Re^n$, $H_0\in \S^n_{++}$}
     \For{$k\geq 0$}{
       Search direction
       \[
-        d_{k} = -H_k^{-1} f'(x_k)
+        d'_{k} = -H_k^{-1} f'(x_k)
       \]\\
       Determine step size $t_k$ using Wolfe-conditions\\
       Step
       \[
-        x_{k+1} = x_k + t_k d_k
+        x_{k+1} = x_k + d_k, \qquad d_k\defn t_k d'_k
       \]\\
       Compute approximate Hessian $H_{k+1}$
     }
@@ -619,7 +619,7 @@
   \[
     H_{k+1} = H_k + \frac{y_k y_k\tpose}{y_k\tpose d_k} - \frac{H_k d_k d_k\tpose H_k}{d_k\tpose H_k d_k} 
   \]
-  with $y_k = f'(x_{k+1})-f'(x_k)$ and $y_k\tpose d_k>0$ for strictly convex $f$.
+  with $d_k = x_{k+1}-x_k$, $y_k = f'(x_{k+1})-f'(x_k)$ and $y_k\tpose d_k>0$ for strictly convex $f$.
 
   \vfill
 
@@ -640,7 +640,7 @@
   
   \textbf{Interpretation:} the quadratic model
   \[
-    m(x_{k+1}) = f(x_{k+1}) + \iprod{f'(x_{k+1})}{x-x_{k+1}} + \iprod{H_{k+1}(x-x_{k+1})}{x-x_{k+1}}/2
+    m(x) = f(x_{k+1}) + \iprod{f'(x_{k+1})}{x-x_{k+1}} + \iprod{H_{k+1}(x-x_{k+1})}{x-x_{k+1}}/2
   \]
   around $x_{k+1}$ has correct gradients at previous two iterates.
 
@@ -662,7 +662,7 @@
   Most families of update rules can be interpreted as
   \[
     \begin{array}{rl}
-      H_{k+1} = {\displaystyle \min_{X\succ 0}} & D(X, H_k) \\[0.5em]
+      H_{k+1} = {\displaystyle \arg\min_{X\succ 0}} & D(X, H_k) \\[0.5em]
       \st & X d_k = f'(x_{k+1})-f'(x_k).
     \end{array}
   \]
@@ -681,7 +681,7 @@
   The BFGS update can be defined as
   \[
     \begin{array}{rl}
-      H_{k+1} = {\displaystyle \min_X} & \tr ( H_k^{-1} X ) - \log \det ( H_k^{-1} X ) \\[0.5em]
+      H_{k+1} = {\displaystyle \arg\min_{X\succ 0}} & \tr ( H_k^{-1} X ) - \log \det ( H_k^{-1} X ) \\[0.5em]
       \st & X d_k = f'(x_{k+1})-f'(x_k).
     \end{array}
   \]
@@ -696,7 +696,7 @@
   The DFP update can be defined as
   \[
     \begin{array}{rl}
-      H_{k+1} = {\displaystyle \min_X} & \tr ( H_k X ^{-1} ) - \log \det ( H_k X ^{-1} ) \\[0.5em]
+      H_{k+1} = {\displaystyle \arg\min_{X\succ 0}} & \tr ( H_k X ^{-1} ) - \log \det ( H_k X ^{-1} ) \\[0.5em]
       \st & X d_k = f'(x_{k+1})-f'(x_k).
     \end{array}
   \]
@@ -708,7 +708,7 @@
   
   Explicit formula:
   \[
-    H_{k+1} = \left(\mb I - \frac{yd_k\tpose}{d_k\tpose y}\right) H_k \left(\mb I - \frac{d_ky\tpose}{y\tpose d_k}\right) + \frac{y y\tpose}{d_k\tpose y } 
+    H_{k+1} = \left(\mb I - \frac{y_kd_k\tpose}{d_k\tpose y_k}\right) H_k \left(\mb I - \frac{d_ky_k\tpose}{y_k\tpose d_k}\right) + \frac{y_k y_k\tpose}{d_k\tpose y_k } 
   \]
   predates the BFGS update but is less popular.
   
@@ -717,7 +717,7 @@
 \begin{frame}{Convergence}
 
   \textbf{Global Convergence:}
-  If $f$ is strongly convex, BFGS with backtracking line search converges for any $x_0$
+  If $f$ is strongly convex, BFGS with a Wolfe line search converges for any $x_0$
 
   \vfill
 
@@ -728,10 +728,10 @@
   \]
 \end{frame}
 
-\section{Example: Analytical Center}
+\section{Example: Analytic Center}
 
-\begin{frame}{Example : Analytical Center}
-  \textbf{Example:} Analytical center of the probability simplex
+\begin{frame}{Example : Analytic Center}
+  \textbf{Example:} Analytic center of the probability simplex
   \[
     \begin{array}{rl}
       (1/n, \dots, 1/n)= \arg\min & f(x)=-\sum_{i=1}^n \log(x_i) \\[0.5em]
@@ -745,11 +745,11 @@
   \begin{itemize}
   \item Gradient has components
     \(
-      f'(x) = -\tfrac{1}{x_i}
+      f'_i(x) = -\tfrac{1}{x_i}
     \)
   \item Hessian is diagonal with
     \(
-      f''(x) = \tfrac{1}{x_i^2}
+      f''_{ii}(x) = \tfrac{1}{x_i^2}
     \)
   \end{itemize}
 
@@ -763,7 +763,7 @@
     \For{$k\geq 0$}{
       Search direction
       \[
-        \begin{pmatrix} f''(x_k) & \mb 1 \\ \mb 1' & 0 \end{pmatrix} \begin{pmatrix} d_{k} \\ \lambda_{k} \end{pmatrix} = \begin{pmatrix} - f'(x_k)\\ 0 \end{pmatrix}
+        \begin{pmatrix} f''(x_k) & \mb 1 \\ \mb 1\tpose & 0 \end{pmatrix} \begin{pmatrix} d_{k} \\ \lambda_{k} \end{pmatrix} = \begin{pmatrix} - f'(x_k)\\ 0 \end{pmatrix}
       \]\\
       Determine step size $t_k$ using Wolfe-conditions\\
       Step
@@ -771,7 +771,7 @@
         x_{k+1} = x_k + t_k d_k
       \]
     }
-    \caption{\emph{Full-Newton Method}}
+    \caption{\emph{Newton Method}}
   \end{algorithm}
 
   \vfill
@@ -788,16 +788,16 @@
 
   \begin{algorithm}[H]
     \SetKwInput{Initialization}{Initialisation}
-    \Initialization{$x_0\in \Re^n$, $H_0\in S^n_+$}
+    \Initialization{Feasible $x_0\in \Re^n$, $H_0\in \S^n_{++}$}
     \For{$k\geq 0$}{
       Search direction
       \[
-        \begin{pmatrix} H_k & \mb 1 \\ \mb 1' & 0 \end{pmatrix} \begin{pmatrix} d_{k} \\ \lambda_{k} \end{pmatrix} = \begin{pmatrix} H_k x_k - f'(x_k)\\ 1 \end{pmatrix}
+        \begin{pmatrix} H_k & \mb 1 \\ \mb 1\tpose & 0 \end{pmatrix} \begin{pmatrix} d'_{k} \\ \lambda_{k} \end{pmatrix} = \begin{pmatrix} - f'(x_k)\\ 0 \end{pmatrix}
       \]\\
       Determine step size $t_k$ using Wolfe-conditions\\
       Step
       \[
-        x_{k+1} = x_k + t_k d_k
+        x_{k+1} = x_k + d_k, \qquad d_k\defn t_k d'_k
       \]\\
       Compute approximate Hessian $H_{k+1}$ using BFGS
     }
