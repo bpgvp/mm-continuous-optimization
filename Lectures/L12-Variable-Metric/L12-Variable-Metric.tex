@@ -16,6 +16,7 @@
 \usetikzlibrary{shapes.multipart}
 \usetikzlibrary{decorations.pathreplacing}
 \usetikzlibrary{arrows.meta}
+\usetikzlibrary{tikzmark}
 \usepgfplotslibrary{fillbetween}
 
 %--------------------------------------------------
@@ -263,7 +264,7 @@
       \end{array}
     \right.
   \]
-  as $s_{k} = \nabla V(x_k) \iff x_k = \nabla V^\star(s_k)$.
+  as $s_{k} = \nabla V(x_k) \iff x_k = \nabla V^\star(s_k)$ (Lecture 5, Slide 42).
   }
 \end{frame}
 
@@ -298,7 +299,43 @@
 
 \end{frame}
 
-\begin{frame}{Picture}
+\begin{frame}{Alice Through the Looking Glass}
+
+  \begin{minipage}{0.62\textwidth}
+    \centering
+    \renewcommand{\arraystretch}{2.2}
+    \begin{tabular}{c@{\hspace{7em}}c}
+      \textbf{Primal space} $E$ & \textbf{Dual space} $E^\star$ \\
+      \hline
+      $x_0$\tikzmark{x0} & \tikzmark{s0}$s_0$ \\
+      \uncover<3->{$x_1$\tikzmark{x1}} & \uncover<2->{\tikzmark{s1}$s_1$} \\
+      \uncover<5->{$x_2$\tikzmark{x2}} & \uncover<4->{\tikzmark{s2}$s_2$} \\
+      \uncover<6->{$\vdots$} & \uncover<6->{$\vdots$}
+    \end{tabular}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.35\textwidth}
+    \centering
+    \includegraphics[height=4.5cm]{alice.png}
+  \end{minipage}
+
+  \begin{tikzpicture}[remember picture, overlay, >=stealth]
+    % Mirror map into the dual space
+    \draw[->, blue, thick] ([xshift=3pt, yshift=3pt]pic cs:x0) -- node[above, font=\scriptsize] {$\nabla V$} ([xshift=-3pt, yshift=3pt]pic cs:s0);
+    % Gradient steps in the dual space
+    \only<2->{\draw[->, red, thick] ([xshift=5pt, yshift=-3pt]pic cs:s0) -- node[right, font=\scriptsize] {$-h_0\nabla f(x_0)$} ([xshift=5pt, yshift=9pt]pic cs:s1);}
+    \only<4->{\draw[->, red, thick] ([xshift=5pt, yshift=-3pt]pic cs:s1) -- node[right, font=\scriptsize] {$-h_1\nabla f(x_1)$} ([xshift=5pt, yshift=9pt]pic cs:s2);}
+    % Map back to the primal space
+    \only<3->{\draw[->, blue, thick] ([xshift=-3pt, yshift=3pt]pic cs:s1) -- node[above, font=\scriptsize] {$\nabla V^\star$} ([xshift=3pt, yshift=3pt]pic cs:x1);}
+    \only<5->{\draw[->, blue, thick] ([xshift=-3pt, yshift=3pt]pic cs:s2) -- node[above, font=\scriptsize] {$\nabla V^\star$} ([xshift=3pt, yshift=3pt]pic cs:x2);}
+  \end{tikzpicture}
+
+  \vfill
+
+  \uncover<6->{
+  Gradient descent happens in the looking glass $E^\star$, where $\nabla f(x_k)$ lives; the mirror map $\nabla V^\star$ reflects the iterates back to $E$.
+  }
+
 \end{frame}
 
 \begin{frame}{The Mirror Descent Method Converges [$\star$]}
@@ -395,7 +432,7 @@
   \[
     f(x_k) - f^\star \leq \frac L2 \left(\frac{C-1}{C+1}\right)^{2k} \norm{x_0-x^\star}^2
   \]
-  with $C=\tfrac L\mu$.
+  with condition number $C=\tfrac L\mu$.
 \end{frame}
 
 \begin{frame}{Example : Accelerated Gradient Descent}
@@ -413,7 +450,7 @@
   \[
     f(x_k) - f^\star \leq \min\{ (1-\tfrac {1}{\sqrt{C}})^k, \frac{4L}{(2\sqrt{L}+k\sqrt{\mu})^2} \} \cdot\left[(f(x_0)-f^\star)+ \frac\mu 2 \norm{x_0-x^\star}^2\right]
   \]
-  with $C=\tfrac L\mu$.
+  with condition number $C=\tfrac L\mu$.
 \end{frame}
 
 \begin{frame}{Example : Comparison}
@@ -575,6 +612,32 @@
 \end{frame}
 
 \begin{frame}{Descent Direction}
+
+  \begin{center}
+    \begin{tikzpicture}[scale=0.7, >=stealth]
+      \begin{scope}
+        \clip (-5.2, -2.2) rectangle (5.2, 2.6);
+        \foreach \r in {0.5, 1, 1.5, 2} {
+          \draw[black!35] (0, 0) ellipse ({3*\r} and {\r});
+        }
+      \end{scope}
+      \node[circle, fill=black, inner sep=1pt, label=below:{$x^\star$}] at (0, 0) {};
+      \coordinate (xk) at (3.182, 1.061);
+      % tangent hyperplane
+      \draw[densely dashed] ($(xk)+(2.467, -0.822)$) -- ($(xk)+(-1.897, 0.632)$) node[above, font=\scriptsize, fill=white, inner sep=1pt] {$\iprod{f'(x_k)}{x-x_k}=0$};
+      % gradient
+      \draw[->, red, thick] (xk) -- ++(0.379, 1.138) node[right] {$f'(x_k)$};
+      % gradient descent direction
+      \draw[->, orange, thick] (xk) -- ++(-0.474, -1.423) node[below right] {$-f'(x_k)$};
+      % Newton direction: points to the minimizer for a quadratic
+      \draw[->, green!50!black, thick] (xk) -- (0, 0) node[pos=0.45, above left, fill=white, inner sep=1pt] {$-f''(x_k)^{-1}f'(x_k)$};
+      % quasi-Newton direction: in between
+      \draw[->, blue, thick] (xk) -- ++(-1.414, -1.414) node[below left] {$d'_k$};
+      \node[circle, fill=black, inner sep=1pt, label={120:$x_k$}] at (xk) {};
+    \end{tikzpicture}
+  \end{center}
+
+  \vfill
 
   \textbf{Observation:} If $H_{k}\in \S^n_{++}$ and $f'(x_k)\neq 0$, then the quasi-Newton direction $d'_{k} = -H_k^{-1}f'(x_k)$ is a descent direction, i.e.,
   \[
