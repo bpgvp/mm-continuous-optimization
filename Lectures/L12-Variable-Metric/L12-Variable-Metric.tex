@@ -233,7 +233,7 @@
   \item For $V(x)=\norm{x}^2_2/2$ we have $D(x, y) = \frac12\norm{y-x}_2^2$
   \item Locally quadratic (when twice differentiable)
     \[
-      D(x, y) = \frac12\iprod{V''(x) (y-x)}{y-x} + \mc O(\norm{y-x}_2^3).
+      D(x, y) = \frac12\iprod{V''(y) (x-y)}{x-y} + \mc O(\norm{x-y}_2^3).
     \]
   \end{itemize}
 
@@ -346,20 +346,20 @@
 
   \textbf{Convergence :} We use as potential $0 \leq \phi(s) \defn V^\star(s) - s(x^\star) + V(x^\star)$. We have
   \begin{align*}
-    \phi(s_{k+1}) & = \phi(s_k-h_k \nabla f(x_k)) = V^\star(s_k-h_k\nabla f(x_k)) -s_k(x^\star) + h_k \nabla f(x_k)[x^\star] + V(x^\star) \\
-                  & \leq V^\star(s_k) \!-\! h_k \nabla V^\star(s_k)[\nabla f(x_k)] \!+\! \frac{\mc L h_k^2}{2} \norm{\nabla f(x_k)}^2_\star \!-\! s_k(x^\star) \!+\! h_k \nabla f(x_k)[x^\star] \!+\! V(x^\star)\\
-                  & = V^\star(s_k) - h_k \nabla f(x_k)[x_k] + \frac{\mc L h_k^2}{2} \norm{\nabla f(x_k)}^2_\star - s_k(x^\star) + h_k \nabla f(x_k)[x^\star]+V(x^\star) \\
-                  & = \phi(s_k)- h_k \nabla f(x_k)[x_k-x^\star] + \frac{\mc L h_k^2}{2} \norm{\nabla f(x_k)}^2_\star.
+    \uncover<2->{\phi(s_{k+1})} & \uncover<2->{= \phi(s_k-h_k \nabla f(x_k)) = V^\star(s_k-h_k\nabla f(x_k)) -s_k(x^\star) + h_k \nabla f(x_k)[x^\star] + V(x^\star)} \\
+                  & \uncover<3->{\leq V^\star(s_k) \!-\! h_k \nabla V^\star(s_k)[\nabla f(x_k)] \!+\! \frac{\mc L h_k^2}{2} \norm{\nabla f(x_k)}^2_\star \!-\! s_k(x^\star) \!+\! h_k \nabla f(x_k)[x^\star] \!+\! V(x^\star)}\\
+                  & \uncover<4->{= V^\star(s_k) - h_k \nabla f(x_k)[x_k] + \frac{\mc L h_k^2}{2} \norm{\nabla f(x_k)}^2_\star - s_k(x^\star) + h_k \nabla f(x_k)[x^\star]+V(x^\star)} \\
+                  & \uncover<5->{= \phi(s_k)- h_k \nabla f(x_k)[x_k-x^\star] + \frac{\mc L h_k^2}{2} \norm{\nabla f(x_k)}^2_\star.}
   \end{align*}
-  Using the gradient inequality $\nabla f(x_k)[x^\star-x_k]\leq f(x^\star)-f(x_k)$ we get
+  \uncover<6->{Using the gradient inequality $\nabla f(x_k)[x^\star-x_k]\leq f(x^\star)-f(x_k)$ we get
   \[
     h_k (f(x_k)-f(x^\star))\leq \phi(s_k) - \phi(s_{k+1}) + \frac{\mc L h_k^2}{2} \norm{\nabla f(x_k)}^2_\star.
-  \]
-  Let $\hat x\in\arg\min_{x\in\{x_0,\dots,x_{N-1}\}} f(x)$.
+  \]}
+  \uncover<7->{Let $\hat x\in\arg\min_{x\in\{x_0,\dots,x_{N-1}\}} f(x)$.
   Summing up over $k\in[0, \dots, N-1]$ and assuming $\norm{\nabla f}_\star \leq L$:
   \[
     f(\hat x) - f(x^\star) \leq \frac{\phi(s_0) + \sum_{k=0}^{N-1} h^2_k \mc L L^2/2 }{\sum_{k=0}^{N-1} h_k}.
-  \]
+  \]}
 
 \end{frame}
 
@@ -486,6 +486,14 @@
       s_{k+1} & = s_k - h_k f'(x_k)  \\[0.5em]
       x_{k+1, i} & = \frac{\exp(s_{k+1,i})}{\sum_{j=1}^n \exp(s_{k+1, j})}
   \end{align*}
+
+  \vfill
+
+  \textbf{Remarks:}
+  \begin{itemize}
+  \item The map back $x_{k+1}=\nabla V^\star(s_{k+1})$ is the \emph{softmax} function, familiar from machine learning.
+  \item The iterates stay in the probability simplex automatically: no projection is needed.
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Example : Comparison}
@@ -678,6 +686,10 @@
 
 \begin{frame}{BFGS Update}
 
+  Named after Broyden, Fletcher, Goldfarb and Shanno, who each proposed it independently in 1970.
+
+  \vfill
+
   Approximate Hessian update
   \[
     H_{k+1} = H_k + \frac{y_k y_k\tpose}{y_k\tpose d_k} - \frac{H_k d_k d_k\tpose H_k}{d_k\tpose H_k d_k} 
@@ -756,7 +768,7 @@
 
 \begin{frame}{DFP Update}
 
-  The DFP update can be defined as
+  Named after Davidon (1959), Fletcher and Powell (1963). The DFP update can be defined as
   \[
     \begin{array}{rl}
       H_{k+1} = {\displaystyle \arg\min_{X\succ 0}} & \tr ( H_k X ^{-1} ) - \log \det ( H_k X ^{-1} ) \\[0.5em]
@@ -773,7 +785,11 @@
   \[
     H_{k+1} = \left(\mb I - \frac{y_kd_k\tpose}{d_k\tpose y_k}\right) H_k \left(\mb I - \frac{d_ky_k\tpose}{y_k\tpose d_k}\right) + \frac{y_k y_k\tpose}{d_k\tpose y_k } 
   \]
-  predates the BFGS update but is less popular.
+  with approximate inverse Hessian update
+  \[
+    H^{-1}_{k+1} = H^{-1}_k + \frac{d_k d_k\tpose}{y_k\tpose d_k} - \frac{H^{-1}_k y_k y_k\tpose H^{-1}_k}{y_k\tpose H^{-1}_k y_k}.
+  \]
+  The DFP update predates the BFGS update but is less popular.
   
 \end{frame}
 
