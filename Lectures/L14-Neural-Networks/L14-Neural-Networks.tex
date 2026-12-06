@@ -61,46 +61,46 @@
 
 \end{frame}
 
-\begin{frame}{Why the excitement? A 2026 headline}
-
-  \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
-      A classical question of Erd\H{o}s (1946): among $n$ points in the plane,
-      how many pairs can be at \emph{exactly} unit distance?
-
-      \medskip
-
-      \textbf{Def}:
-        \[
-          u(n) \defn \max_{\substack{P\subseteq\Re^2,\ |P|=n}}
-          \,\bigl|\{\,\{p,q\}\subseteq P : \norm{p-q}=1\,\}\bigr|,
-        \]
-        the largest number of \emph{unordered} unit-distance pairs over all
-        $n$-point sets.
-     
-    \end{column}
-
-    \begin{column}{0.42\textwidth}
-      \begin{center}
-        \includesvg[width=0.80\textwidth]{pictures/unit-distance.svg}\\[0.2em]
-        {\scriptsize $16$ points, $40$ unit distances.}
-      \end{center}
-    \end{column}
-  \end{columns}
-
-  \medskip
-  
-  \uncover<2->{
-    Erd\H{o}s \emph{conjectured} : $u(n) = n^{1+o(1)}$.
-  }
-  
-  \medskip
-
-  \uncover<3->{
-  \textbf{Thm:} (OpenAI 2026) There is a $\delta \geq 0.014$ with $u(n) \geq n^{\,1+\delta}$ for infinitely many $n$.
-  }
-
-\end{frame}
+% \begin{frame}{Why the excitement? A 2026 headline}
+%
+%   \begin{columns}[T]
+%     \begin{column}{0.56\textwidth}
+%       A classical question of Erd\H{o}s (1946): among $n$ points in the plane,
+%       how many pairs can be at \emph{exactly} unit distance?
+%
+%       \medskip
+%
+%       \textbf{Def}:
+%         \[
+%           u(n) \defn \max_{\substack{P\subseteq\Re^2,\ |P|=n}}
+%           \,\bigl|\{\,\{p,q\}\subseteq P : \norm{p-q}=1\,\}\bigr|,
+%         \]
+%         the largest number of \emph{unordered} unit-distance pairs over all
+%         $n$-point sets.
+%
+%     \end{column}
+%
+%     \begin{column}{0.42\textwidth}
+%       \begin{center}
+%         \includesvg[width=0.80\textwidth]{pictures/unit-distance.svg}\\[0.2em]
+%         {\scriptsize $16$ points, $40$ unit distances.}
+%       \end{center}
+%     \end{column}
+%   \end{columns}
+%
+%   \medskip
+%
+%   \uncover<2->{
+%     Erd\H{o}s \emph{conjectured} : $u(n) = n^{1+o(1)}$.
+%   }
+%
+%   \medskip
+%
+%   \uncover<3->{
+%   \textbf{Thm:} (OpenAI 2026) There is a $\delta \geq 0.014$ with $u(n) \geq n^{\,1+\delta}$ for infinitely many $n$.
+%   }
+%
+% \end{frame}
 
 
 \section{Neural Networks: What and Why}
@@ -506,7 +506,11 @@
 
   \emph{Forward mode} pushes derivatives \emph{along} the graph, together with the
   values. Carry a perturbation in input direction $d$: each node holds $(v, \dot v)$
-  with $\dot v = \iprod{\nabla v}{d}$.
+  with
+  \[
+    \dot v \defn \frac{\d}{\d t}\, v(x+td)\Big|_{t=0} = \iprod{\nabla_x v}{d},
+  \]
+  starting from $\dot x = d$. By the chain rule,
   \[
     \dot v_1 = \cos(x_1)\,\dot x_1,\quad
     \dot v_2 = x_2\,\dot x_1 + x_1\,\dot x_2,\quad
