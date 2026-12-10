@@ -120,7 +120,7 @@
   \uncover<2->{
   \begin{itemize}
     \setlength\itemsep{0.6em}
-  \item Linear regression (Lecture 1): $h_x(\omega) = \iprod{x}{\omega}$ and $\ell(\hat y_i, y_i)=\norm{y_i-y_i}^2_2$. \quad \green{Convex.}
+  \item Linear regression (Lecture 1): $h_x(\omega) = \iprod{x}{\omega}$ and $\ell(\hat y_i, y_i)=\norm{\hat y_i-y_i}^2_2$. \quad \green{Convex.}
   \item<3-> \emph{Neural network}: $h_x$ a composition of affine maps and
     nonlinearities. \quad \red{Non-convex.}
   \end{itemize}
@@ -181,7 +181,7 @@
         \begin{axis}[width=4.4cm, height=3.4cm, title={sigmoid $\tfrac{1}{(1+e^{-z})}$},
           title style={font=\scriptsize}, axis lines=middle, ticks=none,
           xmin=-3, xmax=3, ymin=-0.25, ymax=1.25, domain=-3:3, samples=80]
-          \addplot[blue, thick] {1/(1+exp(-3*x))};
+          \addplot[blue, thick] {1/(1+exp(-x))};
         \end{axis}
       \end{tikzpicture}
     \end{column}
@@ -191,7 +191,7 @@
         \begin{axis}[width=4.4cm, height=3.4cm, title={$\tanh z$},
           title style={font=\scriptsize}, axis lines=middle, ticks=none,
           xmin=-3, xmax=3, ymin=-1.25, ymax=1.25, domain=-3:3, samples=80]
-          \addplot[red, thick] {tanh(2*x)};
+          \addplot[red, thick] {tanh(x)};
         \end{axis}
       \end{tikzpicture}
     \end{column}
@@ -220,7 +220,7 @@
 
 \begin{frame}{Why a nonlinearity at all?}
   
-  \textbf{Universal Approximation (Cybenko 1989, Hornik 1991):} a network with one
+  \textbf{Universal Approximation (Cybenko 1989, Hornik 1991, Leshno et al.\ 1993):} a network with one
   hidden layer and a non-polynomial activation can approximate \emph{any} continuous
   function on a compact set to arbitrary accuracy, given enough width.
 
@@ -239,6 +239,7 @@
 \begin{frame}{A very short history}
 
   \begin{center}
+  \small
   \begin{tabular}{r@{\quad}l}
     \hline
     \textbf{1943} & McCulloch \& Pitts: a mathematical model of a neuron.\\[0.3em]
@@ -263,7 +264,7 @@
 
     \medskip
     \uncover<3->{
-      {\footnotesize \blue{A Dutch thread:} the \emph{Adam} optimiser of \textsection 3 is due to \textbf{Diederik Kingma} --- undergrad at \emph{Utrecht}, PhD at the \emph{University of  Amsterdam} with Max Welling. And the language it all runs on, \emph{Python}, was created by \textbf{Guido van Rossum} at \emph{CWI} in Amsterdam. }
+      {\footnotesize \blue{A Dutch thread:} the \emph{Adam} optimiser of \textsection 3 is due to \textbf{Diederik Kingma} --- undergrad at \emph{Utrecht}, PhD at the \emph{University of Amsterdam} with Max Welling. And the language it all runs on, \emph{Python}, was created by \textbf{Guido van Rossum} at \emph{CWI} in Amsterdam. }
   }
 
 \end{frame}
@@ -368,7 +369,7 @@
       \hline
       Optimization Problem & Neural network training \\[0.5em]
       \hline
-      Model $\Sigma$ & $\min_{x\in \Re^n} f(x)=\tfrac{1}{T}\sum_{i=1}^T \ell(h_x(\omega_i), y_i)$ \\[0.5em]
+      Class $\Sigma$ & $\min_{x\in \Re^n} f(x)=\tfrac{1}{T}\sum_{i=1}^T \ell(h_x(\omega_i), y_i)$ \\[0.5em]
                      & $f$ is \red{non-convex}, $L$-smooth (typically), $n$ huge\\[0.5em]
       Oracle $\mc O$ & stochastic first-order oracle $x\mapsto \hat f'(x)$\\[0.5em]
       Accuracy $\mc T_\epsilon$ & find $\hat x$ with small \emph{test} loss (not just training!)\\[0.5em]
@@ -648,7 +649,7 @@
     flat ones.
   \item Lecture~12's remedy was a \emph{variable metric} $H_k$:
     $x_{k+1} = x_k - H_k^{-1} \hat f'(x_k)$.
-  \item<3-> Full $H_k\in\Re^{n\times n}$ is too expensive. \emph{Adam}
+  \item<2-> Full $H_k\in\Re^{n\times n}$ is too expensive. \emph{Adam}
     is a practical compromise: a \emph{diagonal}, \emph{running} metric.
   \end{itemize}
   
@@ -696,6 +697,7 @@
 
   \uncover<2->{
   \begin{itemize}
+  \item AdaGrad instead accumulates without forgetting: $v_k = v_{k-1} + \hat f'(x_k)^{\had 2}$; RMSProp uses the running average above.
   \item $\sqrt{v_k}$ estimates the local gradient magnitude per coordinate.
   \item Equivalent to a crude \emph{diagonal} preconditioner $H_k = \diag(\sqrt{v_k}+\epsilon)$.
   \end{itemize}
@@ -715,7 +717,7 @@
       $\hat m_k \defn m_k/(1-\beta_1^{k+1})$, \quad $\hat v_k \defn v_k/(1-\beta_2^{k+1})$ \hfill (bias correction)\\
       $x_{k+1} \defn x_k - h\, \dfrac{\hat m_k}{\sqrt{\hat v_k}+\epsilon}$
     }
-    \caption{Adam (Kingma \& Ba, 2015)}
+    \caption{Adam (Kingma \& Ba, 2014)}
   \end{algorithm}
 
   \vfill
@@ -740,7 +742,7 @@
   \item \emph{Variable metric:} a diagonal approximation to $H_k^{-1}$.
   \item \emph{Per-coordinate scale invariance:} since the step is
     $\hat m_k/\sqrt{\hat v_k}$ \emph{coordinatewise}, rescaling any one coordinate's
-    gradient by a constant leaves {its} iterates unchanged.
+    gradient by a positive constant leaves {its} iterates unchanged (for $\epsilon=0$).
   \item<2-> \red{Caveat:} on some problems Adam generalises \emph{worse} than plain SGD
     --- a hint that the optimizer shapes the \emph{solution}, not just the speed.
   \end{itemize}
@@ -760,12 +762,12 @@
 
   \textbf{Statisticians:}
   \[
-    x^\star \in \arg\min \min_{x}\E{(\omega,y)\sim \mb D}{\ell(h_x(\omega),y)}
+    x^\star \in \arg\min_{x}\E{(\omega,y)\sim \mb D}{\ell(h_x(\omega),y)}
   \]
 
   \vfill
 
-  As the empirical distribution $\mb D_T$ is not the distribution $\mb D$ out-of-sample \emph{overfitting} happens.
+  As the empirical distribution $\mb D_T$ differs from $\mb D$, minimizing the training loss can lead to \emph{overfitting}: a poor out-of-sample loss.
 
   % \vfill
 
@@ -903,7 +905,7 @@
 
   \textbf{Theorem:} Let $f(x)=\tfrac12\norm{Ax-y}^2$ with $A\in\Re^{T\times n}$,
   $n>T$, $A$ full row rank (so infinitely many interpolants exist). Gradient descent
-  (or SGD) started at $x_0=0$ converges to the \emph{minimum-norm} interpolant
+  with step size $0<h<2/\lambda_{\max}(AA\tpose)$ (and SGD with suitable step sizes) started at $x_0=0$ converges to the \emph{minimum-norm} interpolant
   \[
     x^\star = \arg\min\big\{ \norm{x}_2 ~:~ Ax = y \big\} = A\tpose (A A\tpose)^{-1} y.
   \]
@@ -981,7 +983,7 @@
   \vfill
 
   \textbf{Why:} near $x^\star$, $e_k = x_k-x^\star$ obeys $e_{k+1}=(I-hH)e_k$; along an
-  eigendirection $e_{k+1}=(1-h\lambda)e_k$, which contracts iff $|1-h\lambda|\leq1$, i.e.\
+  eigendirection $e_{k+1}=(1-h\lambda)e_k$, which does not grow iff $|1-h\lambda|\leq1$, i.e.\
   $\lambda\leq 2/h$. A \emph{sharp} minimum (large $\lambda$) is \emph{repelling}, so (S)GD
   is pushed toward \emph{flat} ones --- implicit regularisation.
 
