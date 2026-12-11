@@ -218,6 +218,29 @@
 
 \end{frame}
 
+\begin{frame}{Beyond Fully Connected Feed-Forward Networks}
+
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \centering
+      \includegraphics[height=0.74\textheight]{NeuralNetworkZo19High.png}\\[0.2em]
+      {\tiny Neural network zoo, asimovinstitute.org}
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      Practical networks are rarely the plain, fully connected layers of the previous slides. The \emph{architecture} encodes structure of the data:
+      \begin{itemize}
+        \setlength\itemsep{0.4em}
+      \item<2-> \emph{Convolutional} nets: sparse, local filters with \emph{shared} weights (images).
+      \item<3-> \emph{Recurrent} nets (RNN, LSTM): the same layer applied repeatedly along a sequence.
+      \item<4-> \emph{Residual} nets: skip connections $a^l = a^{l-1} + \sigma(W^l a^{l-1}+b^l)$, which make very deep nets trainable.
+      \item<5-> \emph{Attention} / \emph{Transformers}: layers that weigh all inputs against each other (language models).
+      \end{itemize}
+
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
 \begin{frame}{Why a nonlinearity at all?}
   
   \textbf{Universal Approximation (Cybenko 1989, Hornik 1991, Leshno et al.\ 1993):} a network with one
@@ -395,6 +418,70 @@
 
 \end{frame}
 
+\begin{frame}{Non-Convex but Benign: the Polyak--{\L}ojasiewicz Condition}
+
+  \textbf{Definition:} An $L$-smooth function $f$ with $f^\star\defn\inf_x f(x)>-\infty$ satisfies the \emph{PL condition} with $\mu>0$ if
+  \[
+    \tfrac12\norm{f'(x)}_2^2 \geq \mu\,\big(f(x)-f^\star\big) \qquad \forall x.
+  \]
+
+  \vfill
+
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}
+        \setlength\itemsep{0.5em}
+      \item<2-> Every stationary point is a \emph{global} minimizer.
+      \item<3-> Strongly convex $\implies$ PL (Lecture 13).
+      \item<4-> PL does \emph{not} require convexity, e.g.\ $f(x)=x^2+3\sin^2(x)$ (Karimi, Nutini \& Schmidt, 2016).
+      \item<5-> Nor unique minimizers: $f(x)=\tfrac12\norm{Ax-y}_2^2$ with $A$ of full row rank satisfies PL with $\mu=\lambda_{\min}(AA\tpose)$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \uncover<4->{
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=5cm, height=3.6cm, axis lines=middle, ticks=none,
+          xmin=-4, xmax=4, ymin=-0.5, ymax=12, domain=-4:4, samples=200,
+          title={$x^2+3\sin^2(x)$}, title style={font=\scriptsize}]
+          \addplot[blue, thick] {x^2 + 3*sin(deg(x))^2};
+        \end{axis}
+      \end{tikzpicture}
+      }
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\begin{frame}{Linear Convergence under PL}
+
+  \textbf{Theorem (Polyak, 1963):} If $f$ is $L$-smooth and satisfies the PL condition with $\mu>0$, then gradient descent with step size $h=\frac1L$ satisfies
+  \[
+    f(x_k)-f^\star \leq \Big(1-\frac{\mu}{L}\Big)^k\big(f(x_0)-f^\star\big).
+  \]
+
+  \vfill
+
+  \uncover<2->{
+  \textbf{Proof:} The quadratic upper bound (Lecture 8) gives $f(x_{k+1})\leq f(x_k)-\frac{1}{2L}\norm{f'(x_k)}_2^2$, and PL gives
+  \[
+    f(x_{k+1})-f^\star \leq f(x_k)-f^\star-\frac{\mu}{L}\big(f(x_k)-f^\star\big) = \Big(1-\frac{\mu}{L}\Big)\big(f(x_k)-f^\star\big). \qquad\square
+  \]
+  }
+
+  \vfill
+
+  \uncover<3->{
+  \textbf{Remarks:}
+  \begin{itemize}
+    \setlength\itemsep{0.4em}
+  \item No convexity used! The SGD analysis of Lecture 13 also only used PL.
+  \item Sufficiently wide networks satisfy PL near their initialization (Liu, Zhu \& Belkin, 2022), which helps explain why (S)GD drives the training loss to zero.
+  \end{itemize}
+  }
+
+\end{frame}
+
 \section{Automatic Differentiation}
 
 \begin{frame}{The forward pass}
@@ -437,7 +524,7 @@
 
 \begin{frame}{The gradient is everything}
 
-  Every method in this course (gradient descent, Newton, SGD, Adam) needs
+  Every method in this course (gradient descent, Newton, SGD) needs
   $f'(x)$. For a network with $n=10^6$--$10^{12}$ parameters, \emph{how} do we get it?
 
   \vfill
