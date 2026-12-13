@@ -218,6 +218,29 @@
 
 \end{frame}
 
+
+\begin{frame}{Why a nonlinearity at all?}
+  
+  \textbf{Theorem (Universal Approximation; Cybenko 1989, Hornik 1991, Leshno et al.\ 1993):}
+  Let $\sigma:\Re\to\Re$ be continuous and \emph{not a polynomial}. Then for every compact $K\subseteq\Re^d$, every continuous $g:K\to\Re$ and every $\epsilon>0$ there exist a width $m$ and $W\in\Re^{m\times d}$, $b\in\Re^m$, $c\in\Re^m$ such that
+  \[
+    \sup_{\omega\in K}\, \big|\, g(\omega) - \iprod{c}{\sigma(W\omega+b)} \,\big| \leq \epsilon,
+  \]
+  with $\sigma$ applied componentwise.
+
+  \vfill
+
+  \uncover<2->{
+  \begin{itemize}
+  \item The theorem is an \emph{existence} result: it says nothing about how large $m$ must be, nor how to find $(W,b,c)$.
+  \item The real questions are \emph{optimization} (can we fit it?) and
+    \emph{generalization} (does the fit transfer?).
+  \end{itemize}
+  }
+
+\end{frame}
+
+
 \begin{frame}{Beyond Fully Connected Feed-Forward Networks}
 
   \begin{columns}[c]
@@ -238,24 +261,6 @@
 
     \end{column}
   \end{columns}
-
-\end{frame}
-
-\begin{frame}{Why a nonlinearity at all?}
-  
-  \textbf{Universal Approximation (Cybenko 1989, Hornik 1991, Leshno et al.\ 1993):} a network with one
-  hidden layer and a non-polynomial activation can approximate \emph{any} continuous
-  function on a compact set to arbitrary accuracy, given enough width.
-
-  \vfill
-
-  \uncover<2->{
-  \begin{itemize}
-  \item Expressivity is \emph{not} the issue --- even shallow nets are universal.
-  \item The real questions are \emph{optimization} (can we fit it?) and
-    \emph{generalization} (does the fit transfer?).
-  \end{itemize}
-  }
 
 \end{frame}
 
@@ -422,7 +427,7 @@
 
   \textbf{Definition:} An $L$-smooth function $f$ with $f^\star\defn\inf_x f(x)>-\infty$ satisfies the \emph{PL condition} with $\mu>0$ if
   \[
-    \tfrac12\norm{f'(x)}_2^2 \geq \mu\,\big(f(x)-f^\star\big) \qquad \forall x.
+    \norm{f'(x)}_2^2 \geq 2\mu\,\big(f(x)-f^\star\big) \qquad \forall x.
   \]
 
   \vfill
@@ -1036,9 +1041,10 @@
 
 \begin{frame}{Sharp minima are unstable [$\star$]}
 
-  \textbf{Theorem:} for $\Phi(x) = x - h\, f'(x)$ with $H=\nabla^2 f(x^\star)\succeq 0$, the
-  minimum $x^\star$ is a \emph{linearly stable} fixed point iff
-  $\lambda_{\max}(H)\leq 2/h$. \quad (\emph{same $\frac{2}{L}$ story as Lecture~8})
+  Near a local minimum, $f(x)\approx f(x^\star)+\tfrac12\iprod{x-x^\star}{Q(x-x^\star)}$. With a \emph{fixed} step size $h$, gradient descent can only settle in $x^\star$ if
+  \[
+    \lambda_{\max}(Q)\leq \frac{2}{h}.
+  \]
 
   \vfill
 
@@ -1052,7 +1058,7 @@
             coordinates {(1.900,2.708)(-0.950,0.677)(0.475,0.169)(-0.237,0.042)(0.119,0.011)(-0.059,0.003)};
         \end{axis}
       \end{tikzpicture}\\[0.2em]
-      {\scriptsize \green{flat}: $\lambda=1.5<\tfrac{2}{h}$ --- \green{converges}}
+      {\scriptsize \green{flat}: $Q=1.5<\tfrac{2}{h}=2$ --- \green{converges}}
     \end{minipage}\hfill
     \begin{minipage}{0.46\textwidth}\centering
       \begin{tikzpicture}
@@ -1063,16 +1069,13 @@
             coordinates {(0.180,0.042)(-0.288,0.108)(0.461,0.276)(-0.737,0.707)(1.180,1.809)(-1.887,4.631)};
         \end{axis}
       \end{tikzpicture}\\[0.2em]
-      {\scriptsize \red{sharp}: $\lambda=2.6>\tfrac{2}{h}$ --- \red{diverges}}
+      {\scriptsize \red{sharp}: $Q=2.6>\tfrac{2}{h}=2$ --- \red{diverges}}
     \end{minipage}
   \end{center}
 
   \vfill
 
-  \textbf{Why:} near $x^\star$, $e_k = x_k-x^\star$ obeys $e_{k+1}=(I-hH)e_k$; along an
-  eigendirection $e_{k+1}=(1-h\lambda)e_k$, which does not grow iff $|1-h\lambda|\leq1$, i.e.\
-  $\lambda\leq 2/h$. A \emph{sharp} minimum (large $\lambda$) is \emph{repelling}, so (S)GD
-  is pushed toward \emph{flat} ones --- implicit regularisation.
+  A \emph{sharp} minimum is \emph{repelling}, so (S)GD is pushed toward \emph{flat} ones --- implicit regularisation.
 
 \end{frame}
 
