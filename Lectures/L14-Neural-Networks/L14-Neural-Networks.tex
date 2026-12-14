@@ -18,6 +18,7 @@
 \usetikzlibrary{shapes.multipart}
 \usetikzlibrary{decorations.pathreplacing}
 \usetikzlibrary{arrows.meta}
+\usetikzlibrary{shapes.geometric}
 \usepgfplotslibrary{fillbetween}
 \pgfplotsset{compat=1.16}
 
@@ -1076,6 +1077,39 @@
   \vfill
 
   A \emph{sharp} minimum is \emph{repelling}, so (S)GD is pushed toward \emph{flat} ones --- implicit regularisation.
+
+\end{frame}
+
+\begin{frame}[plain]
+
+  \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+      % snow
+      \foreach \x/\y in {-4.5/5.2,-3.2/3.6,-4.1/1.8,-2.8/0.6,-3.6/4.6,4.4/5.0,3.3/3.9,4.0/2.2,2.9/0.9,3.7/0.2,-1.9/5.6,2.1/5.5,-4.6/0.3,4.6/3.3}
+        \fill[blue!15] (\x,\y) circle (0.07);
+      % trunk
+      \fill[brown!70!black] (-0.35,-0.6) rectangle (0.35,0.2);
+      % tree: three stacked layers
+      \fill[green!45!black] (-2.6,0.2) -- (2.6,0.2) -- (0,3.0) -- cycle;
+      \fill[green!55!black] (-2.1,1.6) -- (2.1,1.6) -- (0,4.1) -- cycle;
+      \fill[green!65!black] (-1.5,2.9) -- (1.5,2.9) -- (0,5.0) -- cycle;
+      % garland: a zig-zagging descent path
+      \draw[yellow!80!orange, thick] (-1.9,0.7) -- (1.6,1.3) -- (-1.3,2.1) -- (1.0,2.8) -- (-0.8,3.4) -- (0.4,4.0) -- (0,4.6);
+      % baubles
+      \foreach \x/\y/\c in {-1.6/0.6/red,1.2/0.9/blue,-0.3/1.2/yellow!90!orange,0.9/1.9/red,-1.0/2.4/blue!70!white,0.3/2.6/yellow!90!orange,-0.4/3.5/red,0.7/3.3/blue,0.1/4.3/red!80!white}
+        \shade[ball color=\c] (\x,\y) circle (0.15);
+      % star
+      \node[star, star points=5, star point ratio=2.3, fill=yellow!90!orange, draw=orange, minimum size=0.75cm, inner sep=0pt] at (0,5.05) {};
+    \end{tikzpicture}
+
+    \vspace{0.6em}
+
+    {\Large \red{Happy Holidays!}}
+
+    \vspace{0.3em}
+
+    {\small May all your iterates converge.}
+  \end{center}
 
 \end{frame}
 
